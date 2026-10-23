@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #============================================================
-# Madong SaaS Skills 跨编辑器同步脚本（MDAdmin 标准版）
+# Madong Skills 跨编辑器同步脚本（标准版）
 # 将 skills/ 下所有 SKILL.md 分发到各 AI 编辑器格式。
 #
 # 用法：
@@ -67,9 +67,9 @@ rule_file() {
 aggregate_skills() {
   local out="$1" label="$2" display="$3"
   {
-    echo "# Madong SaaS Project Instructions"
+    echo "# Madong Project Instructions"
     echo
-    echo "Project-wide coding rules and conventions for the Madong SaaS (MDAdmin standard) project."
+    echo "Project-wide coding rules and conventions for the Madong (standard edition) project."
     echo
     for s in "${SKILLS[@]}"; do
       rel="${s#$SRC_DIR/}"

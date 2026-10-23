@@ -2,9 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/madong-code/madong-admin/main/public/logo.png" alt="Madong Logo" width="120" />
 
-# Madong SaaS Skills
+# Madong Skills
 
-项目 AI 技能库（MDAdmin 标准版）· 让 AI 理解你的项目规范
+项目 AI 技能库（Madong 标准版）· 让 AI 理解你的项目规范
 
 [![Version](https://img.shields.io/badge/madong-v5.1.0-2488C9)](https://github.com/madong-code/madong-admin)
 [![Skills](https://img.shields.io/badge/领域-后端%20·%20前端%20·%20跨端-7C3AED)](#按场景选择)

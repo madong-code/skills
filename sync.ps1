@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Madong SaaS Skills 跨编辑器同步脚本（MDAdmin 标准版）
+  Madong Skills 跨编辑器同步脚本（标准版）
   将 skills/ 下所有 SKILL.md 分发到各 AI 编辑器格式。
 
 .PARAMETER target
@@ -88,9 +88,9 @@ function Convert-ToRuleContent($content, $format) {
 # 辅助函数：聚合所有 skill 生成单一指令文件（Gemini / Qwen）
 function Write-AggregatedFile($destPath, $label) {
     $sb = New-Object System.Text.StringBuilder
-    $null = $sb.AppendLine('# Madong SaaS Project Instructions')
+    $null = $sb.AppendLine('# Madong Project Instructions')
     $null = $sb.AppendLine('')
-    $null = $sb.AppendLine('Project-wide coding rules and conventions for the Madong SaaS (MDAdmin standard) project.')
+    $null = $sb.AppendLine('Project-wide coding rules and conventions for the Madong (standard edition) project.')
     $null = $sb.AppendLine('')
 
     foreach ($skill in $skills) {
@@ -222,9 +222,9 @@ if ($targets -contains 'copilot') {
     $copilotDest = Join-Path $copilotDir 'copilot-instructions.md'
 
     $sb = New-Object System.Text.StringBuilder
-    $null = $sb.AppendLine("# Madong SaaS Project Instructions")
+    $null = $sb.AppendLine("# Madong Project Instructions")
     $null = $sb.AppendLine("")
-    $null = $sb.AppendLine("Project-wide coding rules and conventions for the Madong SaaS (MDAdmin standard) project.")
+    $null = $sb.AppendLine("Project-wide coding rules and conventions for the Madong (standard edition) project.")
     $null = $sb.AppendLine("")
 
     foreach ($skill in $skills) {

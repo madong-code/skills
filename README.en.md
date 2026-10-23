@@ -2,9 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/madong-code/madong-admin/main/public/logo.png" alt="Madong Logo" width="120" />
 
-# Madong SaaS Skills
+# Madong Skills
 
-Project AI skill library (MDAdmin Standard Edition) — help AI understand your project conventions
+Project AI skill library (Madong Standard Edition) — help AI understand your project conventions
 
 [![Version](https://img.shields.io/badge/madong-v5.1.0-2488C9)](https://github.com/madong-code/madong-admin)
 [![Skills](https://img.shields.io/badge/Domains-backend%20%C2%B7%20frontend%20%C2%B7%20cross-7C3AED)](#choose-by-scenario)
