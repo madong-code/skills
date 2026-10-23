@@ -7,6 +7,7 @@
 #   ./skills/sync.sh                # 同步全部（默认）
 #   ./skills/sync.sh codebuddy      # 只同步 CodeBuddy
 #   ./skills/sync.sh trae           # 只同步 Trae（Skills + Rules）
+#   ./skills/sync.sh zcode          # 只同步 ZCode
 #   ./skills/sync.sh claude windsurf cline roo gemini qwen
 #   ./skills/sync.sh codebuddy cursor
 #============================================================
@@ -17,7 +18,7 @@ ROOT_DIR="$(dirname "$SRC_DIR")"
 
 # 目标解析
 if [ $# -eq 0 ]; then
-  TARGETS=("codebuddy" "cursor" "trae" "copilot" "claude" "windsurf" "cline" "roo" "gemini" "qwen")
+  TARGETS=("codebuddy" "cursor" "trae" "copilot" "claude" "windsurf" "cline" "roo" "gemini" "qwen" "zcode")
   LABEL="all"
 else
   TARGETS=("$@")
@@ -231,6 +232,21 @@ if has qwen; then
 fi
 
 #============================================================
+# 11. ZCode
+#============================================================
+if has zcode; then
+  ZC_DIR="$ROOT_DIR/.zcode/skills"
+  mkdir -p "$ZC_DIR"
+  for s in "${SKILLS[@]}"; do
+    name="$(skill_name "$s")"
+    mkdir -p "$ZC_DIR/$name"
+    cp "$s" "$ZC_DIR/$name/SKILL.md"
+    echo -e "  \033[0;36m[ZCode]\033[0m $name/SKILL.md"
+  done
+  echo
+fi
+
+#============================================================
 # .gitignore
 #============================================================
 GI="$SRC_DIR/.gitignore"
@@ -247,6 +263,7 @@ IGNORE_TEMPLATE=$(cat <<'EOF'
 .roo/rules/
 GEMINI.md
 QCLAUDE.md
+.zcode/
 EOF
 )
 if [ ! -f "$GI" ]; then
@@ -273,6 +290,7 @@ for t in "${TARGETS[@]}"; do
     roo)       echo -e "Roo        : .roo/rules/{name}.md x$TOTAL";;
     gemini)    echo -e "Gemini     : GEMINI.md (aggregated)";;
     qwen)      echo -e "Qwen       : QCLAUDE.md (aggregated)";;
+    zcode)     echo -e "ZCode      : .zcode/skills/{name}/SKILL.md x$TOTAL";;
   esac
 done
 echo -e "\033[0;33m==========================\033[0m"

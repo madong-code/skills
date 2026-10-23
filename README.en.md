@@ -8,7 +8,7 @@ Project AI skill library (MDAdmin Standard Edition) — help AI understand your 
 
 [![Version](https://img.shields.io/badge/madong-v5.1.0-2488C9)](https://github.com/madong-code/madong-admin)
 [![Skills](https://img.shields.io/badge/Domains-backend%20%C2%B7%20frontend%20%C2%B7%20cross-7C3AED)](#choose-by-scenario)
-[![AI Editors](https://img.shields.io/badge/AI%20editors-11-10B981)](#quick-start)
+[![AI Editors](https://img.shields.io/badge/AI%20editors-12-10B981)](#quick-start)
 [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
 [中文](./README.md) | **English**

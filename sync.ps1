@@ -5,7 +5,7 @@
 
 .PARAMETER target
   指定要同步的编辑器，多个用逗号分隔。可选值：
-    codebuddy, cursor, trae, copilot, claude, windsurf, cline, roo, gemini, qwen
+    codebuddy, cursor, trae, copilot, claude, windsurf, cline, roo, gemini, qwen, zcode
   不传则同步全部。
 
 .EXAMPLE
@@ -14,6 +14,9 @@
 
   # 只同步 CodeBuddy
   powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target codebuddy
+
+  # 只同步 ZCode
+  powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target zcode
 
   # 只同步 Trae（含 Skills + Rules）
   powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target trae
@@ -36,7 +39,7 @@ $root   = Split-Path -Parent $srcDir
 $rawTargets = if ($target) { $target } else { @() }
 $rawTargets = @($rawTargets | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
 if ($rawTargets.Count -eq 0) {
-    $targets = @('codebuddy', 'cursor', 'trae', 'copilot', 'claude', 'windsurf', 'cline', 'roo', 'gemini', 'qwen')
+    $targets = @('codebuddy', 'cursor', 'trae', 'copilot', 'claude', 'windsurf', 'cline', 'roo', 'gemini', 'qwen', 'zcode')
     $label = 'all'
 } else {
     $targets = $rawTargets | ForEach-Object { $_.ToLower().Trim() }
@@ -333,6 +336,24 @@ if ($targets -contains 'qwen') {
 }
 
 # =============================================================
+# 11. ZCode
+# =============================================================
+if ($targets -contains 'zcode') {
+    $zcodeDir = Join-Path $root '.zcode\skills'
+    New-Item -ItemType Directory -Force -Path $zcodeDir | Out-Null
+
+    foreach ($skill in $skills) {
+        $name = Get-SkillName $skill
+        $skillDir = Join-Path $zcodeDir $name
+        New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
+        $dest = Join-Path $skillDir 'SKILL.md'
+        Copy-Item -Path $skill.FullName -Destination $dest -Force
+        Write-Host "  [ZCode] $name/SKILL.md" -ForegroundColor Cyan
+    }
+    Write-Host ""
+}
+
+# =============================================================
 # .gitignore (always, in skills source dir)
 # =============================================================
 $gitignorePath = Join-Path $srcDir '.gitignore'
@@ -348,7 +369,8 @@ $ignoreLines = @(
     '.clinerules/',
     '.roo/rules/',
     'GEMINI.md',
-    'QCLAUDE.md'
+    'QCLAUDE.md',
+    '.zcode/'
 )
 if (-not (Test-Path $gitignorePath)) {
     $ignoreLines | Set-Content -Path $gitignorePath -Encoding UTF8
@@ -375,4 +397,5 @@ if ($targets -contains 'cline')    { Write-Summary 'Cline'     '.clinerules/{nam
 if ($targets -contains 'roo')      { Write-Summary 'Roo'       '.roo/rules/{name}.md'      $skills.Count 'rule'     }
 if ($targets -contains 'gemini')   { Write-Summary 'Gemini'    'GEMINI.md'                 '1'           'aggregated' }
 if ($targets -contains 'qwen')     { Write-Summary 'Qwen'      'QCLAUDE.md'                '1'           'aggregated' }
+if ($targets -contains 'zcode')    { Write-Summary 'ZCode'     '.zcode/skills/{name}/'     $skills.Count 'SKILL.md' }
 Write-Host "==========================" -ForegroundColor Yellow

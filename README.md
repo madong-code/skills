@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/badge/madong-v5.1.0-2488C9)](https://github.com/madong-code/madong-admin)
 [![Skills](https://img.shields.io/badge/领域-后端%20·%20前端%20·%20跨端-7C3AED)](#按场景选择)
-[![AI Editors](https://img.shields.io/badge/AI%20编辑器-11-10B981)](#快速开始)
+[![AI Editors](https://img.shields.io/badge/AI%20编辑器-12-10B981)](#快速开始)
 [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
 **中文** | [English](./README.en.md)
@@ -40,6 +40,7 @@ powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target cline
 powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target roo
 powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target gemini
 powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target qwen
+powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target zcode
 ```
 
 ### macOS / Linux
@@ -47,6 +48,7 @@ powershell -ExecutionPolicy Bypass -File skills\sync.ps1 -target qwen
 chmod +x skills/sync.sh
 ./skills/sync.sh            # 全部
 ./skills/sync.sh codebuddy  # 只同步 CodeBuddy
+./skills/sync.sh zcode      # 只同步 ZCode
 ./skills/sync.sh claude windsurf cline roo gemini qwen  # 只同步其中几个
 ```
 
@@ -95,6 +97,15 @@ chmod +x skills/sync.sh
 
 ### Qwen Code
 - 所有规范聚合在 `QCLAUDE.md`，自动读取
+
+### ZCode
+| 功能 | 文件位置 |
+|------|---------|
+| 技能（Skills） | `.zcode/skills/{name}/SKILL.md`（工作区级，打开项目自动发现） |
+
+- 按 SKILL.md 的 `description` 匹配任务自动触发，对话中直接描述需求或点名技能即可
+- 工作区内 `.zcode/skills` 优先级高于 `.agents/skills`，两者内容一致，均可用
+- 如需在所有项目中生效，可手动复制到用户级目录 `~/.zcode/skills/`
 
 ---
 
