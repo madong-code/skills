@@ -83,6 +83,7 @@ return [
   - `extract` — **导出**：三端 → `download/{name}/`（含 `resource/template/{admin,web}`），产出可直接提交私有仓库的包
   - `backend` — 把 `download/{name}/` 部署到 `backend/plugin/{name}/`（仅后端）
   - `full` — 把 `download/{name}/` 全量部署到三端
+- **插件开发验证 OK 后，必须执行同步插件源命令**：`php webman madong-plugin:transfer {name} extract`，把三端最新改动同步到 `download/{name}/`，确保插件源码包与三端一致后再交付/提交；验证未通过前不要 extract。
 - 安装他人交付的包：先放进 `download/{name}/`，再跑 `backend` / `full` 部署到三端。
 - **只改当前正在运行/调试的那个端**，其他端一行都不动；禁止为"保持一致"顺手生成其他端的等价实现/占位代码。
 
@@ -101,4 +102,5 @@ return [
 - [ ] 是否只改了「三端」（`backend/plugin/{name}`、`template/admin/src/plugin/{name}`、`template/web/src/plugin/{name}`）
 - [ ] 是否误改了 `download/{name}/`（导出模式产物，开发期禁改）
 - [ ] 是否只改了当前运行/调试的那个端（未生成其他端无用代码）
+- [ ] 插件开发验证 OK 后，是否已执行 `madong-plugin:transfer {name} extract` 同步插件源到 `download/{name}/`
 - [ ] 是否通过 `madong-plugin:*` 命令创建/安装/卸载；导出用 `madong-plugin:transfer {name} extract`
